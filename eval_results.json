@@ -1,0 +1,1327 @@
+[
+  {
+    "file": "X00016469612.jpg",
+    "latency_ms": 8617,
+    "matches": {
+      "company": false,
+      "date": true,
+      "address": false,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "BOOK TALK (TAMAN DAYA) SDN BHD",
+      "date": "2018-12-25",
+      "address": "NO.55, 57 & 59, JALAN SAGU 18, TAMAN DAYA, 81100 JOHOR BAHRU, JOHOR.",
+      "subtotal": 9.0,
+      "tax": null,
+      "total": 9.0,
+      "line_items": [
+        {
+          "description": "KF MODELLING CLAY KIDDY FISH",
+          "quantity": 1.0,
+          "price": 9.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "BOOK TA .K (TAMAN DAYA) SDN BHD",
+      "date": "25/12/2018",
+      "address": "NO.53 55,57 & 59, JALAN SAGU 18, TAMAN DAYA, 81100 JOHOR BAHRU, JOHOR.",
+      "total": "9.00"
+    }
+  },
+  {
+    "file": "X00016469619.jpg",
+    "latency_ms": 2667,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: small rounding gap of 0.01 (subtotal 60.31 + tax 0.0 = 60.31 vs total 60.3)"
+      ]
+    },
+    "predicted": {
+      "company": "INDAH GIFT & HOME DECO",
+      "date": "2018-10-19",
+      "address": "27,JALAN DEDAP 13, TAMAN JOHOR JAYA, 81100 JOHOR BAHRU,JOHOR.",
+      "subtotal": 60.31,
+      "tax": null,
+      "total": 60.3,
+      "line_items": [
+        {
+          "description": "ST-PRIVILEGE CARD/GD INDAH 88888",
+          "quantity": 1.0,
+          "price": 10.0
+        },
+        {
+          "description": "GF-TABLE LAMP/STITCH <i > 62483",
+          "quantity": 1.0,
+          "price": 50.31
+        }
+      ]
+    },
+    "truth": {
+      "company": "INDAH GIFT & HOME DECO",
+      "date": "19/10/2018",
+      "address": "27, JALAN DEDAP 13, TAMAN JOHOR JAYA, 81100 JOHOR BAHRU, JOHOR.",
+      "total": "60.30"
+    }
+  },
+  {
+    "file": "X00016469620.jpg",
+    "latency_ms": 8154,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": false,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: small rounding gap of 0.02 (subtotal 33.92 + tax 0.0 = 33.92 vs total 33.9)"
+      ]
+    },
+    "predicted": {
+      "company": "MR D.I.Y. (JOHOR) SDN BHD",
+      "date": "2019-01-12",
+      "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR",
+      "subtotal": 33.92,
+      "tax": null,
+      "total": 33.9,
+      "line_items": [
+        {
+          "description": "CHOPPING BOARD 35.5x25.5CM 803M#",
+          "quantity": 1.0,
+          "price": 19.0
+        },
+        {
+          "description": "AIR PRESSURE SPRAYER SX-575-1 1.5L",
+          "quantity": 1.0,
+          "price": 8.02
+        },
+        {
+          "description": "WAXCO WINDSHILED CLEANER 120ML",
+          "quantity": 1.0,
+          "price": 3.02
+        },
+        {
+          "description": "BOPP TAPE 48MM*100M CLEAR",
+          "quantity": 1.0,
+          "price": 3.88
+        }
+      ]
+    },
+    "truth": {
+      "company": "MR D.I.Y. (JOHOR) SDN BHD",
+      "date": "12-01-19",
+      "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR (MR DIY TESCO TERBAU)",
+      "total": "33.90"
+    }
+  },
+  {
+    "file": "X00016469622.jpg",
+    "latency_ms": 2325,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: small rounding gap of 0.01 (subtotal 80.91 + tax 0.0 = 80.91 vs total 80.9)"
+      ]
+    },
+    "predicted": {
+      "company": "YONGFATT ENTERPRISE",
+      "date": "2018-12-25",
+      "address": "NO.122,124, JALAN DEDAP 13, 81100 JOHOR BAHRU",
+      "subtotal": 80.91,
+      "tax": 0.0,
+      "total": 80.9,
+      "line_items": [
+        {
+          "description": "E8318 ELEGANT SCH TR BAG 15",
+          "quantity": 1.0,
+          "price": 80.91
+        }
+      ]
+    },
+    "truth": {
+      "company": "YONGFATT ENTERPRISE",
+      "date": "25/12/2018",
+      "address": "NO 122.124. JALAN DEDAP 13 81100 JOHOR BAHRU",
+      "total": "80.90"
+    }
+  },
+  {
+    "file": "X00016469623.jpg",
+    "latency_ms": 7101,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: small rounding gap of 0.01 (subtotal 30.91 + tax 0.0 = 30.91 vs total 30.9)"
+      ]
+    },
+    "predicted": {
+      "company": "MR D.I.Y. (M) SDN BHD",
+      "date": "2018-11-18",
+      "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR (TESCO PUTRA NILAI)",
+      "subtotal": 30.91,
+      "tax": null,
+      "total": 30.9,
+      "line_items": [
+        {
+          "description": "KILAT'AUTO ECO WASH & SHINE ES1000 1L",
+          "quantity": 1.0,
+          "price": 3.11
+        },
+        {
+          "description": "KILAT' ECO AUTO WASH & WAX EW-1000-1L",
+          "quantity": 1.0,
+          "price": 4.62
+        },
+        {
+          "description": "WD40 277ml MOQ 2572",
+          "quantity": 1.0,
+          "price": 11.23
+        },
+        {
+          "description": "KLEENSO AJAIB 99 SERAI WANYI 900G",
+          "quantity": 1.0,
+          "price": 7.45
+        },
+        {
+          "description": "HANDKERCHIEF 71386#2PCS",
+          "quantity": 1.0,
+          "price": 4.5
+        }
+      ]
+    },
+    "truth": {
+      "company": "MR D.I.Y. (M) SDN BHD",
+      "date": "18-11-18",
+      "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR (TESCO PUTRA NILAI)",
+      "total": "30.90"
+    }
+  },
+  {
+    "file": "X00016469669.jpg",
+    "latency_ms": 3064,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "ABC HO TRADING",
+      "date": "2019-01-09",
+      "address": "No.2&4, JALAN HARMONI 3/2, TAMAN DESA HARMONI. 81100 JOHOR BAHRU.JOHOR",
+      "subtotal": null,
+      "tax": null,
+      "total": 31.0,
+      "line_items": [
+        {
+          "description": "Plastic",
+          "quantity": 2.0,
+          "price": 31.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "ABC HO TRADING",
+      "date": "09/01/2019",
+      "address": "NO.2&4, JALAN HARMONI 3/2, TAMAN DESA HARMONI. 81100 JOHOR BAHRU JOHOR",
+      "total": "31.00"
+    }
+  },
+  {
+    "file": "X00016469672.jpg",
+    "latency_ms": 4251,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "SOON HUAT MACHINERY ENTERPRISE",
+      "date": "2019-01-11",
+      "address": "NO.53 JALAN PUTRA 1, TAMAN SRI PUTRA, 81200 JOHOR BAHRU JOHOR",
+      "subtotal": 327.0,
+      "tax": null,
+      "total": 327.0,
+      "line_items": [
+        {
+          "description": "REPAIR ENGINE POWER SPRAYER (1UNIT) workmanship & service",
+          "quantity": 1.0,
+          "price": 80.0
+        },
+        {
+          "description": "GIANT 606 OVERFLOW ASSY",
+          "quantity": 1.0,
+          "price": 160.0
+        },
+        {
+          "description": "ENGINE OIL",
+          "quantity": 1.0,
+          "price": 17.0
+        },
+        {
+          "description": "GREASE FOR TOOLS 40ML (AKODA)",
+          "quantity": 1.0,
+          "price": 10.0
+        },
+        {
+          "description": "EY20 PLUG CHAMPION",
+          "quantity": 1.0,
+          "price": 6.0
+        },
+        {
+          "description": "STARTER TALI",
+          "quantity": 1.0,
+          "price": 8.0
+        },
+        {
+          "description": "EY20 STARTER HANDLE",
+          "quantity": 1.0,
+          "price": 10.0
+        },
+        {
+          "description": "HD40 1L COTIN",
+          "quantity": 2.0,
+          "price": 36.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "SOON HUAT MACHINERY ENTERPRISE",
+      "date": "11/01/2019",
+      "address": "NO.53 JALAN PUTRA 1, TAMAN SRI PUTRA, 81200 JOHOR BAHRU JOHOR",
+      "total": "327.00"
+    }
+  },
+  {
+    "file": "X00016469676.jpg",
+    "latency_ms": 2120,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "S.H.H. MOTOR ( SUNGAI RENGIT ) SDN. BHD.",
+      "date": "2019-01-23",
+      "address": "No. 343, Jalan Kurau, Sungai Rengit, 81620 Pengerang, Johor.",
+      "subtotal": 20.0,
+      "tax": null,
+      "total": 20.0,
+      "line_items": [
+        {
+          "description": "4132 CROCS 300X17 TUBES",
+          "quantity": 1.0,
+          "price": 20.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "S.H.H. MOTOR (SUNGAI RENGIT) SDN. BHD.",
+      "date": "23-01-2019",
+      "address": "NO. 343, JALAN KURAU, SUNGAI RENGIT, 81620 PENGERANG, JOHOR.",
+      "total": "20.00"
+    }
+  },
+  {
+    "file": "X51005200938.jpg",
+    "latency_ms": 3863,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: small rounding gap of 0.02 (subtotal 106.1 + tax 6.37 = 112.47 vs total 112.45)"
+      ]
+    },
+    "predicted": {
+      "company": "PERNIAGAAN ZHENG HUI",
+      "date": "2018-02-12",
+      "address": "NO.59 JALAN PERMAS 9/5 BANDAR BARU PERMAS JAYA 81760 JOHOR BAHRU",
+      "subtotal": 106.1,
+      "tax": 6.37,
+      "total": 112.45,
+      "line_items": [
+        {
+          "description": "8239 SR: 11\" PROWESS H/DUTY SILICONE GUN G-D2",
+          "quantity": 1.0,
+          "price": 15.0
+        },
+        {
+          "description": "9555075109147 SR: X'TRASEAL RTV ACETIC SILICONE SA-107",
+          "quantity": 3.0,
+          "price": 21.0
+        },
+        {
+          "description": "9744 SR: CENTRAL PUNCH SET 3PCS - 1/4\",5/32\",1/4\"",
+          "quantity": 1.0,
+          "price": 18.0
+        },
+        {
+          "description": "12525 SR: 24\" MARKSMAN PIPE WRENCH",
+          "quantity": 1.0,
+          "price": 50.0
+        },
+        {
+          "description": "2016 SR: PVC WIRE TAPE 1PC X 7YD",
+          "quantity": 3.0,
+          "price": 2.1
+        }
+      ]
+    },
+    "truth": {
+      "company": "PERNIAGAAN ZHENG HUI",
+      "date": "12/02/2018",
+      "address": "NO.59 JALAN PERMAS 9/5 BANDAR BARU PERMAS JAYA 81760 JOHOR BAHRU",
+      "total": "112.45"
+    }
+  },
+  {
+    "file": "X51005230617.jpg",
+    "latency_ms": 3842,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: tax-inclusive match detected (subtotal 26.6 == total 26.6, incl. tax 1.51)"
+      ]
+    },
+    "predicted": {
+      "company": "Gerbang Alaf Restaurants Sdn Bhd",
+      "date": "2018-01-18",
+      "address": "Level 6, Bangunan TH, Damansara Uptown3 No.3, Jalan SS21/39,47400 Petaling Jaya Selangor",
+      "subtotal": 26.6,
+      "tax": 1.51,
+      "total": 26.6,
+      "line_items": [
+        {
+          "description": "ChicMcMuffin",
+          "quantity": 2.0,
+          "price": 11.0
+        },
+        {
+          "description": "M Porridge",
+          "quantity": 1.0,
+          "price": 5.6
+        },
+        {
+          "description": "BM 2HotCakes",
+          "quantity": 1.0,
+          "price": 10.0
+        },
+        {
+          "description": "L Coke",
+          "quantity": 1.0,
+          "price": 0.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "GERBANG ALAF RESTAURANTS SDN BHD",
+      "date": "18/01/2018",
+      "address": "LEVEL 6, BANGUNAN TH, DAMANSARA UPTOWN3 NO.3, JALAN SS21/39,47400 PETALING JAYA SELANGOR",
+      "total": "26.60"
+    }
+  },
+  {
+    "file": "X51005255805.jpg",
+    "latency_ms": 4233,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "SAM SAM TRADING CO",
+      "date": "2017-12-29",
+      "address": "67, JLN MEWAH 25/63 TMN SRI MUDA, 40400 SHAH ALAM.",
+      "subtotal": 13.3,
+      "tax": 0.8,
+      "total": 14.1,
+      "line_items": [
+        {
+          "description": "HE EOG UNICORN TWIN SUPER GLUE USG-99-9557368063013",
+          "quantity": 1.0,
+          "price": 5.2
+        },
+        {
+          "description": "SS EZL A4 CYBER MIX COLOR PAPER 100'S8 2270008",
+          "quantity": 1.0,
+          "price": 8.9
+        }
+      ]
+    },
+    "truth": {
+      "company": "SAM SAM TRADING CO",
+      "date": "29-12-2017",
+      "address": "67,JLN MEWAH 25/63 TMN SRI MUDA, 40400 SHAH ALAM.",
+      "total": "14.10"
+    }
+  },
+  {
+    "file": "X51005268200.jpg",
+    "latency_ms": 4534,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: tax-inclusive match detected (subtotal 15.0 == total 15.0, incl. tax 0.85)"
+      ]
+    },
+    "predicted": {
+      "company": "AIK HUAT HARDWARE ENTERPRISE (SETIA ALAM) SDN BHD",
+      "date": "2017-06-15",
+      "address": "NO. 17-G, JALAN SETIA INDAH (X) U13/X, SETIA ALAM, SEKSYEN U13, 40170 SHAH ALAM,",
+      "subtotal": 15.0,
+      "tax": 0.85,
+      "total": 15.0,
+      "line_items": [
+        {
+          "description": "2000160000024 20\" 1.6KG X 500MM BIG STRETCH FILM ???",
+          "quantity": 1.0,
+          "price": 15.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "AIK HUAT HARDWARE ENTERPRISE (SETIA ALAM) SDN BHD",
+      "date": "15/06/2017",
+      "address": "NO. 17-G, JALAN SETIA INDAH (X) U13/X, SETIA ALAM, SEKSYEN U13, 40170 SHAH ALAM,",
+      "total": "15.00"
+    }
+  },
+  {
+    "file": "X51005268262.jpg",
+    "latency_ms": 3806,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: tax-inclusive match detected (subtotal 15.9 == total 15.9, incl. tax 0.9)"
+      ]
+    },
+    "predicted": {
+      "company": "HOME MASTER HARDWARE & ELECTRICAL",
+      "date": "2017-12-22",
+      "address": "NO.113G & 115G, JALAN SETIA GEMBILANG U13/BG BANDAR SETIA ALAM, 40170 BANDAR SETIA ALAM, SELANGOR.",
+      "subtotal": 15.9,
+      "tax": 0.9,
+      "total": 15.9,
+      "line_items": [
+        {
+          "description": "24MMx7Y M.ONE TAPE",
+          "quantity": 1.0,
+          "price": 15.9
+        }
+      ]
+    },
+    "truth": {
+      "company": "HOME MASTER HARDWARE & ELECTRICAL",
+      "date": "22/12/2017",
+      "address": "NO.113G & 115G, JALAN SETIA GEMBILANG U13/BG BANDAR SETIA ALAM, 40170 BANDAR SETIA ALAM, SELANGOR.",
+      "total": "15.90"
+    }
+  },
+  {
+    "file": "X51005268400.jpg",
+    "latency_ms": 4072,
+    "matches": {
+      "company": true,
+      "date": false,
+      "address": false,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "RESTORAN HASSANBISTRO",
+      "date": "2017-12-28",
+      "address": "NO.2-1-1 JALAN SETIA PRIMA Q U 13/Q SETIA ALAM 40170 SHAH ALAM SELANGOR",
+      "subtotal": 15.0,
+      "tax": 0.0,
+      "total": 15.0,
+      "line_items": [
+        {
+          "description": "MAKANAN",
+          "quantity": 1.0,
+          "price": 15.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "RESTORAN HASSANBISTRO",
+      "date": "12/28/2017",
+      "address": "NO.2-1-1 JALAN SEITA PRIMA Q U 13/Q SEITA ALAM 40170 SHAN ALAM SELANGOR",
+      "total": "15.00"
+    }
+  },
+  {
+    "file": "X51005268472.jpg",
+    "latency_ms": 7975,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: small rounding gap of 0.02 (subtotal 31.03 + tax 1.65 = 32.68 vs total 32.7)"
+      ]
+    },
+    "predicted": {
+      "company": "ASIA MART",
+      "date": "2017-12-22",
+      "address": "NO.23 BATU 10, TAMAN SENTOSA, JALAN KAPAR, 42200 KLANG, SELANGOR.",
+      "subtotal": 31.03,
+      "tax": 1.65,
+      "total": 32.7,
+      "line_items": [
+        {
+          "description": "DELICIA CHOCOLATE [50G]",
+          "quantity": 17.0,
+          "price": 15.25
+        },
+        {
+          "description": "GARDENIA ORIGINAL CLASSIC JUMBO [600G]",
+          "quantity": 1.0,
+          "price": 3.55
+        },
+        {
+          "description": "HUAN'S LIME 50G",
+          "quantity": 1.0,
+          "price": 1.5
+        },
+        {
+          "description": "DOREMON CATCAT JOY 15G",
+          "quantity": 1.0,
+          "price": 1.51
+        },
+        {
+          "description": "DOREMON CATCAT JOY 15G",
+          "quantity": 1.0,
+          "price": 1.51
+        },
+        {
+          "description": "MINUTE MAID PULPY [OREN] [350ML]",
+          "quantity": 1.0,
+          "price": 2.44
+        },
+        {
+          "description": "MINUTE MAID PULPY [OREN] [350ML]",
+          "quantity": 1.0,
+          "price": 2.44
+        },
+        {
+          "description": "TINGE LEMON DRINK 500ML",
+          "quantity": 1.0,
+          "price": 1.6
+        },
+        {
+          "description": "100 PLUS [1.5L]",
+          "quantity": 1.0,
+          "price": 2.9
+        }
+      ]
+    },
+    "truth": {
+      "company": "ASIA MART",
+      "date": "22/12/2017",
+      "address": "NO.23 BATU 10, TAMAN SENTOSA, JALAN KAPAR, 42200 KLANG, SELANGOR.",
+      "total": "32.70"
+    }
+  },
+  {
+    "file": "X51005301659.jpg",
+    "latency_ms": 5827,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: tax-inclusive match detected (subtotal 15.9 == total 15.9, incl. tax 0.9)"
+      ]
+    },
+    "predicted": {
+      "company": "HOME MASTER HARDWARE & ELECTRICAL",
+      "date": "2017-12-22",
+      "address": "NO.113G & 115G, JALAN SETIA GEMBILANG U13/BG BANDAR SETIA ALAM, 40170 BANDAR SETIA ALAM, SELANGOR.",
+      "subtotal": 15.9,
+      "tax": 0.9,
+      "total": 15.9,
+      "line_items": [
+        {
+          "description": "24MMx7Y M.ONE TAPE",
+          "quantity": 1.0,
+          "price": 15.9
+        }
+      ]
+    },
+    "truth": {
+      "company": "HOME MASTER HARDWARE & ELECTRICAL",
+      "date": "22/12/2017",
+      "address": "NO.113G & 115G, JALAN SETIA GEMBILANG U13/BG BANDAR SETIA ALAM, 40170 BANDAR SETIA ALAM, SELANGOR.",
+      "total": "15.90"
+    }
+  },
+  {
+    "file": "X51005301661.jpg",
+    "latency_ms": 4661,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "LIGHTROOM GALLERY SDN BHD",
+      "date": "2017-12-20",
+      "address": "No: 28, JALAN ASTANA 1C, BANDAR BUKIT RAJA, 41050 KLANG SELANGOR D. E, MALAYSIA",
+      "subtotal": 68.87,
+      "tax": 4.13,
+      "total": 73.0,
+      "line_items": [
+        {
+          "description": "CH50514 T5 JOINT 2PIN 2PCS",
+          "quantity": 1.0,
+          "price": 2.83
+        },
+        {
+          "description": "YT51874 YE30 BK 7W WW LED TRACK LIGHT",
+          "quantity": 2.0,
+          "price": 66.04
+        }
+      ]
+    },
+    "truth": {
+      "company": "LIGHTROOM GALLERY SDN BHD",
+      "date": "20/12/2017",
+      "address": "NO: 28, JALAN ASTANA 1C, BANDAR BUKIT RAJA, 41050 KLANG SELANGOR D.E, MALAYSIA",
+      "total": "73.00"
+    }
+  },
+  {
+    "file": "X51005301667.jpg",
+    "latency_ms": 3827,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "LIGHTROOM GALLERY SDN BHD",
+      "date": "2017-11-20",
+      "address": "No: 28, JALAN ASTANA 1C, BANDAR BUKIT RAJA, 41050 KLANG SELANGOR D. E, MALAYSIA",
+      "subtotal": 37.55,
+      "tax": 2.25,
+      "total": 39.8,
+      "line_items": [
+        {
+          "description": "1059 18W SQ WW BK SUR LED LIGHT 1059 SQUARE BLACK FRAME",
+          "quantity": 2.0,
+          "price": 37.55
+        }
+      ]
+    },
+    "truth": {
+      "company": "LIGHTROOM GALLERY SDN BHD",
+      "date": "20/11/2017",
+      "address": "NO: 28, JALAN ASTANA 1C, BANDAR BUKIT RAJA, 41050 KLANG SELANGOR D.E, MALAYSIA",
+      "total": "39.80"
+    }
+  },
+  {
+    "file": "X51005303661.jpg",
+    "latency_ms": 10979,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "LIGHTROOM GALLERY SDN BHD",
+      "date": "2017-12-20",
+      "address": "No: 28, JALAN ASTANA 1C, BANDAR BUKIT RAJA, 41050 KLANG SELANGOR D. E, MALAYSIA",
+      "subtotal": 68.87,
+      "tax": 4.13,
+      "total": 73.0,
+      "line_items": [
+        {
+          "description": "T5 JOINT 2PIN 2PCS",
+          "quantity": 1.0,
+          "price": 2.83
+        },
+        {
+          "description": "YE30 BK 7W WW LED TRACK LIGHT",
+          "quantity": 2.0,
+          "price": 66.04
+        }
+      ]
+    },
+    "truth": {
+      "company": "LIGHTROOM GALLERY SDN BHD",
+      "date": "20/12/2017",
+      "address": "NO: 28,JALAN ASTANA 1C, BANDAR BUKIT RAJA, 41050 KLANG SELANGOR D.E, MALAYSIA",
+      "total": "73.00"
+    }
+  },
+  {
+    "file": "X51005306399.jpg",
+    "latency_ms": 4691,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": false,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: tax-inclusive match detected (subtotal 86.0 == total 86.0, incl. tax 4.87)"
+      ]
+    },
+    "predicted": {
+      "company": "Shell ISNI PETRO TRADING",
+      "date": "2018-03-18",
+      "address": "LOT 2685 JLN GENTING KLANG 53300 KL",
+      "subtotal": 86.0,
+      "tax": 4.87,
+      "total": 86.0,
+      "line_items": [
+        {
+          "description": "V-Power 97",
+          "quantity": 35.1,
+          "price": 86.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "SHELL ISNI PETRO TRADING",
+      "date": "18/03/18",
+      "address": "LOT 2685 JLN GENTING KLANG 53300 KL SITE 1066",
+      "total": "86.00"
+    }
+  },
+  {
+    "file": "X51005337872.jpg",
+    "latency_ms": 3075,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "SYL ROASTED DELIGHTS SDN. BHD.",
+      "date": "2018-03-06",
+      "address": "75, JALAN SS 22/19, DAMANSARA JAYA, 47400 PJ.",
+      "subtotal": 51.42,
+      "tax": 3.08,
+      "total": 54.5,
+      "line_items": [
+        {
+          "description": "BRAISED PORK RICE WITH PEANUT",
+          "quantity": 2.0,
+          "price": 14.0
+        },
+        {
+          "description": "ROAST PORK - SMALL",
+          "quantity": 1.0,
+          "price": 12.0
+        },
+        {
+          "description": "SOUR & SPICY MUSTARD",
+          "quantity": 1.0,
+          "price": 12.0
+        },
+        {
+          "description": "JASMINE GREEN TEA(HOT)",
+          "quantity": 2.0,
+          "price": 4.6
+        },
+        {
+          "description": "ROAST PORK + ROAST CHICKEN RICE",
+          "quantity": 1.0,
+          "price": 11.9
+        }
+      ]
+    },
+    "truth": {
+      "company": "SYL ROASTED DELIGHTS SDN. BHD.",
+      "date": "06/03/2018",
+      "address": "75. JALAN SS 22/19, DAMANSARA JAYA, 47400 PJ",
+      "total": "54.50"
+    }
+  },
+  {
+    "file": "X51005361883.jpg",
+    "latency_ms": 5856,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: small rounding gap of 0.02 (subtotal 4.6 + tax 0.28 = 4.88 vs total 4.9)"
+      ]
+    },
+    "predicted": {
+      "company": "TEO HENG STATIONERY & BOOKS",
+      "date": "2018-01-18",
+      "address": "NO. 53, JALAN BESAR, 45600 BATANG BERJUNTAI SELANGOR DARUL EHSAN",
+      "subtotal": 4.6,
+      "tax": 0.28,
+      "total": 4.9,
+      "line_items": [
+        {
+          "description": "9557068000035 - JIANYU STELL RULER 30CM THICK",
+          "quantity": 1.0,
+          "price": 3.3
+        },
+        {
+          "description": "1 - LAMINATE FILM",
+          "quantity": 1.0,
+          "price": 1.3
+        }
+      ]
+    },
+    "truth": {
+      "company": "TEO HENG STATIONERY & BOOKS",
+      "date": "18/01/2018",
+      "address": "NO. 53, JALAN BESAR, 45600 BATANG BERJUNTAI SELANGOR DARUL EHSAN",
+      "total": "4.90"
+    }
+  },
+  {
+    "file": "X51005361895.jpg",
+    "latency_ms": 4228,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "FUYI MINI MARKET",
+      "date": "2018-01-25",
+      "address": "NO 43-45-47G, TAMAN SEJATI, IJOK, 45600 BESTARI JAYA, KUALA SELANGOR",
+      "subtotal": 8.49,
+      "tax": 0.51,
+      "total": 9.0,
+      "line_items": [
+        {
+          "description": "SUMMER CUP 48X230ML",
+          "quantity": 1.0,
+          "price": 8.49
+        }
+      ]
+    },
+    "truth": {
+      "company": "FUYI MINI MARKET",
+      "date": "25/01/2018",
+      "address": "NO 43-45-47G, TAMAN SEJATI, IJOK, 45600 BESTARI JAYA, KUALA SELANGOR.",
+      "total": "9.00"
+    }
+  },
+  {
+    "file": "X51005361897.jpg",
+    "latency_ms": 3736,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: small rounding gap of 0.01 (subtotal 26.0 + tax 1.56 = 27.56 vs total 27.55)"
+      ]
+    },
+    "predicted": {
+      "company": "TEO HENG STATIONERY & BOOKS",
+      "date": "2018-01-17",
+      "address": "NO. 53, JALAN BESAR, 45600 BATANG BERJUNTAI SELANGOR DARUL EHSAN",
+      "subtotal": 26.0,
+      "tax": 1.56,
+      "total": 27.55,
+      "line_items": [
+        {
+          "description": "LION FILE 220*307 LAMINATING FILM",
+          "quantity": 1.0,
+          "price": 26.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "TEO HENG STATIONERY & BOOKS",
+      "date": "17/01/2018",
+      "address": "NO.53, JALAN BESAR, 45600 BATANG BERJUNTAI SELANGOR DARUL EHSAN",
+      "total": "27.55"
+    }
+  },
+  {
+    "file": "X51005361898.jpg",
+    "latency_ms": 4287,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": false,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: small rounding gap of 0.02 (subtotal 52.0 + tax 3.12 = 55.12 vs total 55.1)"
+      ]
+    },
+    "predicted": {
+      "company": "TEO HENG STATIONERY & BOOKS",
+      "date": "2018-01-15",
+      "address": "NO. 53, JALAN BESAR, 45600 BATANG BERJUNTAI SELANGOR DARUL EHSAN",
+      "subtotal": 52.0,
+      "tax": 3.12,
+      "total": 55.1,
+      "line_items": [
+        {
+          "description": "9556655864036 - CBE BADGE CLIP 100PCS",
+          "quantity": 1.0,
+          "price": 24.0
+        },
+        {
+          "description": "9555535000663 - NISO A4 LAMINATING FILM",
+          "quantity": 1.0,
+          "price": 28.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "TEO HENG STATIONERY & BOOKS",
+      "date": "15/01/2018",
+      "address": "NO.53, JALAN BESAR, 45600 BATANG BEJUNTAL SELANGOR DARUL EHSAN",
+      "total": "55.10"
+    }
+  },
+  {
+    "file": "X51005361900.jpg",
+    "latency_ms": 5016,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "TEO HENG STATIONERY & BOOKS",
+      "date": "2018-01-23",
+      "address": "NO. 53, JALAN BESAR, 45600 BATANG BERJUNTAI SELANGOR DARUL EHSAN",
+      "subtotal": 16.98,
+      "tax": 1.02,
+      "total": 18.0,
+      "line_items": [
+        {
+          "description": "TP-24 - DOUBLE SIDED TISSUE TAPE 18MM",
+          "quantity": 5.0,
+          "price": 6.6
+        },
+        {
+          "description": "9557546631393 - G SOFT 6ML QUICK DRY CORRECTION PEN",
+          "quantity": 5.0,
+          "price": 10.38
+        }
+      ]
+    },
+    "truth": {
+      "company": "TEO HENG STATIONERY & BOOKS",
+      "date": "23/01/2018",
+      "address": "NO.53,JALAN BESAR,45600 BATANG BERJUNTAI SELANGOR DARUL EHSAN",
+      "total": "18.00"
+    }
+  },
+  {
+    "file": "X51005361907.jpg",
+    "latency_ms": 4147,
+    "matches": {
+      "company": false,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "WARN",
+      "issues": [
+        "WARN: small rounding gap of 0.01 (subtotal 144.68 + tax 8.68 = 153.36 vs total 153.35)"
+      ]
+    },
+    "predicted": {
+      "company": "TEO HENG STATIONERY & BOOKS",
+      "date": "2018-02-12",
+      "address": "NO. 53, JALAN BESAR, 45600 BATANG BERJUNTAI SELANGOR DARUL EHSAN",
+      "subtotal": 144.68,
+      "tax": 8.68,
+      "total": 153.35,
+      "line_items": [
+        {
+          "description": "- IK YELLOW 70GRAMS",
+          "quantity": 10.0,
+          "price": 105.66
+        },
+        {
+          "description": "- PAPYRUS DARK COLOUR PAPER",
+          "quantity": 1.0,
+          "price": 17.45
+        },
+        {
+          "description": "- ARTLINE 70",
+          "quantity": 1.0,
+          "price": 2.7
+        },
+        {
+          "description": "- FASTER CX5N BALL PEN",
+          "quantity": 1.0,
+          "price": 0.85
+        },
+        {
+          "description": "- CBE HANDYCUTTER",
+          "quantity": 2.0,
+          "price": 1.7
+        },
+        {
+          "description": "- CBE A4 SIZE 20 POCKETS REFILLABLE NEW CLEAR HOLDER",
+          "quantity": 1.0,
+          "price": 8.4
+        },
+        {
+          "description": "- EAGLE F4 120 NUMBERING FOOLSCAP BOOK",
+          "quantity": 2.0,
+          "price": 7.92
+        }
+      ]
+    },
+    "truth": {
+      "company": "TED HENG STATIONERY & BOOKS",
+      "date": "12/02/2018",
+      "address": "NO. 53, JALAN BESAR, 45600 BATANG BERJUNTAI SELANGOR DARUL EHSAN",
+      "total": "153.35"
+    }
+  },
+  {
+    "file": "X51005361946.jpg",
+    "latency_ms": 8068,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "MR. D.I.Y. (M) SDN BHD",
+      "date": "2018-03-14",
+      "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR",
+      "subtotal": 35.0,
+      "tax": 2.1,
+      "total": 37.1,
+      "line_items": [
+        {
+          "description": "SOURING PAD 1018-4 4S",
+          "quantity": 4.0,
+          "price": 11.2
+        },
+        {
+          "description": "SCISSOR G/FISH",
+          "quantity": 2.0,
+          "price": 3.0
+        },
+        {
+          "description": "TRAILING SKT 5GN+SP 3X1.25MM CABLE",
+          "quantity": 1.0,
+          "price": 22.9
+        }
+      ]
+    },
+    "truth": {
+      "company": "MR. D.I.Y. (M) SDN BHD",
+      "date": "14-03-18",
+      "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR",
+      "total": "37.10"
+    }
+  },
+  {
+    "file": "X51005361950.jpg",
+    "latency_ms": 8403,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": false,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "99 SPEED MART S/B",
+      "date": "2018-01-24",
+      "address": "LOT P.T. 2811, JALAN ANGSA TAMAN BERKELEY 41150 KLANG, SELANGOR",
+      "subtotal": 2.36,
+      "tax": 0.14,
+      "total": 2.5,
+      "line_items": [
+        {
+          "description": "1973 GARBAGE BAG (BLUE) 74C",
+          "quantity": 1.0,
+          "price": 1.25
+        },
+        {
+          "description": "1974 GARBAGE BAG (GREEN) 74",
+          "quantity": 1.0,
+          "price": 1.25
+        }
+      ]
+    },
+    "truth": {
+      "company": "99 SPEED MART S/B",
+      "date": "24-01-18",
+      "address": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1076-IJOK",
+      "total": "2.50"
+    }
+  },
+  {
+    "file": "X51005365179.jpg",
+    "latency_ms": 2462,
+    "matches": {
+      "company": true,
+      "date": true,
+      "address": true,
+      "total": true
+    },
+    "check": {
+      "status": "PASS",
+      "issues": []
+    },
+    "predicted": {
+      "company": "C W KHOO HARDWARE SDN BHD",
+      "date": "2018-03-01",
+      "address": "NO.50 , JALAN PBS 14/11 , KAWASAN PERINDUSTRIAN BUKIT SERDANG",
+      "subtotal": 20.0,
+      "tax": 1.2,
+      "total": 21.2,
+      "line_items": [
+        {
+          "description": "AIR ADAPTOR",
+          "quantity": 5.0,
+          "price": 20.0
+        }
+      ]
+    },
+    "truth": {
+      "company": "C W KHOO HARDWARE SDN BHD",
+      "date": "01-03-18",
+      "address": "NO.50,JALAN PBS 14/11, KAWASAN PERINDUSTRIAN BUKIT SERDANG,",
+      "total": "21.20"
+    }
+  }
+]

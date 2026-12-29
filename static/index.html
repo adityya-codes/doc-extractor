@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receipt & Invoice Extractor</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --subtle: #94a3b8;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fcd34d;
+      --rose: #b91c1c;
+      --rose-soft: #fef2f2;
+      --rose-border: #fecaca;
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--indigo);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .card + .card { margin-top: 16px; }
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 22px 14px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+    .dropzone strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .dropzone span { font-size: 12px; color: var(--muted); }
+    .dropzone input { display: none; }
+
+    /* Preview */
+    .preview-wrap {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f1f5f9;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      max-height: 440px;
+    }
+    .preview-wrap img {
+      max-width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+    }
+    .preview-empty {
+      font-size: 12.5px;
+      color: var(--subtle);
+      padding: 24px;
+      text-align: center;
+    }
+
+    /* Sample list */
+    .sample-search {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .sample-search:focus { border-color: var(--indigo); }
+    .sample-list {
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sample-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      transition: all 0.12s ease;
+      text-align: left;
+      width: 100%;
+    }
+    .sample-item:hover { border-color: #94a3b8; background: #f8fafc; }
+    .sample-item.active { border-color: var(--indigo); background: var(--indigo-soft); }
+    .sample-name { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sample-file { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+    .sample-total { font-size: 12px; font-weight: 700; color: #334155; font-family: var(--mono); white-space: nowrap; }
+
+    /* Status banner */
+    .verdict {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .verdict.PASS { background: var(--emerald-soft); border-color: var(--emerald-border); color: #065f46; }
+    .verdict.WARN { background: var(--amber-soft); border-color: var(--amber-border); color: #92400e; }
+    .verdict.FAIL { background: var(--rose-soft); border-color: var(--rose-border); color: #991b1b; }
+    .verdict-left { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-family: var(--mono);
+    }
+    .badge.PASS, .badge.OK { background: #d1fae5; color: #065f46; }
+    .badge.WARN { background: #fef3c7; color: #92400e; }
+    .badge.FAIL, .badge.MISS { background: #fee2e2; color: #991b1b; }
+    .verdict-route { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+
+    /* Pipeline trace */
+    .trace-list { display: flex; flex-direction: column; gap: 10px; }
+    .trace-step {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .step-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .step-dot.done, .step-dot.pass, .step-dot.approved { background: #d1fae5; color: #065f46; }
+    .step-dot.warn, .step-dot.review { background: #fef3c7; color: #92400e; }
+    .step-dot.fail { background: #fee2e2; color: #991b1b; }
+    .step-dot.loading { background: #e0e7ff; color: #3730a3; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .step-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .step-detail { font-size: 12px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+    .step-ms { font-size: 11.5px; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+
+    /* Issues box */
+    .issues {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      font-size: 12.5px;
+      font-family: var(--mono);
+      color: #92400e;
+    }
+    .issues.fail-box {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: #991b1b;
+    }
+    .issues div + div { margin-top: 5px; }
+
+    /* Extracted fields */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 600px) { .kv-grid { grid-template-columns: 1fr; } }
+    .kv {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+    .kv.full { grid-column: 1 / -1; }
+    .kv-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; display: flex; justify-content: space-between; align-items: center; }
+    .kv-val { font-size: 14px; font-weight: 600; margin-top: 4px; word-break: break-word; }
+    .kv-truth { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-family: var(--mono); }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-family: var(--mono); }
+
+    /* Code block */
+    pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 360px;
+    }
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: #f1f5f9; }
+    .btn-sm.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    /* Eval cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 780px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .metric-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .metric-pct { font-size: 30px; font-weight: 800; margin: 6px 0 2px; letter-spacing: -0.02em; }
+    .metric-sub { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+    .bar-bg { height: 7px; border-radius: 99px; background: #e2e8f0; margin-top: 10px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .clickable-row { cursor: pointer; }
+    .clickable-row:hover { background: #f8fafc; }
+    .detail-row td { background: #f8fafc; padding: 12px 14px; font-size: 12px; font-family: var(--mono); }
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .error-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: #991b1b;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Receipt &amp; Invoice Extractor</h1>
+        <p>Live pipeline trace · Pydantic schema validation · ±0.05 math checks · Field-level eval</p>
+      </div>
+      <div class="header-right">
+        <span class="pill"><span class="dot"></span><span id="modelName">loading...</span></span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="extractor">Live Extractor</button>
+      <button class="tab-btn" data-tab="eval">Eval Benchmark <span id="evalCountBadge"></span></button>
+    </div>
+
+    <!-- TAB 1: LIVE EXTRACTOR -->
+    <section id="tab-extractor" class="tab-panel active">
+      <div class="grid">
+        <!-- Left column -->
+        <div>
+          <div class="card">
+            <h2 class="card-title">1. Upload a Receipt</h2>
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="fileInput" accept="image/*" />
+              <strong>Drop receipt photo or click to browse</strong>
+              <span>PNG, JPG, WEBP · max 10 MB</span>
+            </label>
+            <div class="preview-wrap" id="previewWrap">
+              <div class="preview-empty">Upload an image or pick a real SROIE receipt below</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">
+              <span>Or Try SROIE Samples</span>
+              <span id="sampleCount" style="font-family:var(--mono)">0</span>
+            </h2>
+            <input type="text" class="sample-search" id="sampleSearch" placeholder="Search by store or filename..." />
+            <div class="sample-list" id="sampleList"></div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div>
+          <div id="extractError" class="error-banner" style="display:none"></div>
+
+          <div id="emptyResult" class="card empty-state">
+            Pick any receipt on the left to watch the backend run live:<br />
+            <strong>Gemini VLM → Pydantic Schema → Math Checks → Review Routing</strong>
+          </div>
+
+          <div id="resultWrap" style="display:none">
+            <div id="verdictBanner" class="verdict"></div>
+
+            <div class="card">
+              <h2 class="card-title">
+                <span>Live Backend Pipeline Trace</span>
+                <span id="totalLatency" style="font-family:var(--mono)"></span>
+              </h2>
+              <div class="trace-list" id="traceList"></div>
+              <div id="issuesBox" style="display:none"></div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Extracted Fields</h2>
+              <div class="kv-grid" id="kvGrid"></div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Line Items</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th class="num">Qty</th>
+                    <th class="num">Price</th>
+                  </tr>
+                </thead>
+                <tbody id="itemsBody"></tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">
+                <span>Validated JSON Output</span>
+                <button class="btn-sm" id="copyJsonBtn">Copy JSON</button>
+              </h2>
+              <pre id="jsonOut"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVAL BENCHMARK -->
+    <section id="tab-eval" class="tab-panel">
+      <div id="evalEmpty" class="card empty-state" style="display:none">
+        No benchmark results found yet. Run <code>python eval.py</code> in your terminal and refresh.
+      </div>
+      <div id="evalContent" style="display:none">
+        <div class="metrics-grid" id="metricsGrid"></div>
+
+        <div class="card">
+          <div class="filter-row">
+            <h2 class="card-title" style="margin:0">
+              <span>Per-Receipt Eval Breakdown</span>
+            </h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn-sm active" data-filter="all">All</button>
+              <button class="btn-sm" data-filter="miss">Field Misses</button>
+              <button class="btn-sm" data-filter="flagged">WARN / FAIL</button>
+            </div>
+          </div>
+          <div id="checkSummaryPills" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"></div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Company</th>
+                  <th>Date</th>
+                  <th>Address</th>
+                  <th>Total</th>
+                  <th>Math Check</th>
+                </tr>
+              </thead>
+              <tbody id="evalTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let allSamples = [];
+    let evalData = null;
+    let evalFilter = "all";
+    let expandedFile = null;
+    let latestJsonStr = "";
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+        if (btn.dataset.tab === "eval" && !evalData) loadEval();
+      });
+    });
+
+    // Escape HTML safely
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    async function init() {
+      try {
+        const h = await fetch("/api/health").then((r) => r.json());
+        document.getElementById("modelName").textContent = h.model;
+      } catch {
+        document.getElementById("modelName").textContent = "offline";
+      }
+      await loadSamples();
+      loadEval(); // preload badge count
+    }
+
+    async function loadSamples() {
+      const res = await fetch("/api/samples").then((r) => r.json());
+      allSamples = res.samples || [];
+      document.getElementById("sampleCount").textContent = `${allSamples.length} files`;
+      renderSamples(allSamples);
+    }
+
+    function renderSamples(list) {
+      const el = document.getElementById("sampleList");
+      if (!list.length) {
+        el.innerHTML = '<div class="preview-empty">No sample receipts found.</div>';
+        return;
+      }
+      el.innerHTML = list.map((s) => `
+        <button class="sample-item" data-file="${esc(s.filename)}">
+          <div style="min-width:0">
+            <div class="sample-name">${esc(s.company || s.filename)}</div>
+            <div class="sample-file">${esc(s.filename)}${s.date ? " · " + esc(s.date) : ""}</div>
+          </div>
+          <div class="sample-total">${s.total ? esc(s.total) : ""}</div>
+        </button>
+      `).join("");
+
+      el.querySelectorAll(".sample-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".sample-item").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          runSample(btn.dataset.file);
+        });
+      });
+    }
+
+    document.getElementById("sampleSearch").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase();
+      renderSamples(allSamples.filter((s) =>
+        s.filename.toLowerCase().includes(q) || s.company.toLowerCase().includes(q)
+      ));
+    });
+
+    // Upload drag & drop
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    ["dragenter", "dragover"].forEach((evt) => dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.add("drag");
+    }));
+    ["dragleave", "drop"].forEach((evt) => dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("drag");
+    }));
+    dropzone.addEventListener("drop", (e) => {
+      const f = e.dataTransfer.files[0];
+      if (f) runUpload(f);
+    });
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files[0]) runUpload(fileInput.files[0]);
+    });
+
+    function showPreview(src) {
+      document.getElementById("previewWrap").innerHTML = `<img src="${src}" alt="Receipt preview" />`;
+    }
+
+    function showLoading(name) {
+      document.getElementById("extractError").style.display = "none";
+      document.getElementById("emptyResult").style.display = "none";
+      document.getElementById("resultWrap").style.display = "block";
+      document.getElementById("verdictBanner").className = "verdict";
+      document.getElementById("verdictBanner").innerHTML = `
+        <div class="verdict-left">
+          <span class="badge" style="background:#e0e7ff;color:#3730a3">RUNNING</span>
+          <strong>Processing ${esc(name)}...</strong>
+        </div>
+        <span class="verdict-route">Calling Gemini VLM</span>
+      `;
+      document.getElementById("totalLatency").textContent = "...";
+      document.getElementById("issuesBox").style.display = "none";
+      document.getElementById("traceList").innerHTML = `
+        <div class="trace-step">
+          <div class="step-dot loading">•</div>
+          <div>
+            <div class="step-title">Running extraction pipeline...</div>
+            <div class="step-detail">Image → Gemini Structured JSON → Pydantic → checks.py</div>
+          </div>
+          <div class="step-ms">working</div>
+        </div>
+      `;
+      document.getElementById("kvGrid").innerHTML = "";
+      document.getElementById("itemsBody").innerHTML = "";
+      document.getElementById("jsonOut").textContent = "";
+    }
+
+    async function runSample(filename) {
+      showPreview(`/api/samples/${encodeURIComponent(filename)}`);
+      showLoading(filename);
+      try {
+        const resp = await fetch(`/api/extract-sample/${encodeURIComponent(filename)}`, { method: "POST" });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Extraction failed");
+        renderResult(data);
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    async function runUpload(file) {
+      document.querySelectorAll(".sample-item").forEach((b) => b.classList.remove("active"));
+      showPreview(URL.createObjectURL(file));
+      showLoading(file.name);
+      const fd = new FormData();
+      fd.append("file", file);
+      try {
+        const resp = await fetch("/api/extract", { method: "POST", body: fd });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Extraction failed");
+        renderResult(data);
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("extractError");
+      box.textContent = msg;
+      box.style.display = "block";
+      document.getElementById("resultWrap").style.display = "none";
+    }
+
+    function renderResult(res) {
+      const v = document.getElementById("verdictBanner");
+      v.className = `verdict ${res.status}`;
+      const label = res.status === "PASS" ? "Auto-approved" : (res.status === "WARN" ? "Flagged (rounding warning)" : "Flagged (math/sanity error)");
+      v.innerHTML = `
+        <div class="verdict-left">
+          <span class="badge ${res.status}">${res.status}</span>
+          <strong>${label}</strong>
+        </div>
+        <span class="verdict-route">→ ${esc(res.route)}</span>
+      `;
+
+      document.getElementById("totalLatency").textContent = `${res.total_ms} ms total`;
+
+      const icons = { done: "✓", pass: "✓", approved: "✓", warn: "!", review: "!", fail: "✕" };
+      document.getElementById("traceList").innerHTML = res.steps.map((s) => `
+        <div class="trace-step">
+          <div class="step-dot ${s.status}">${icons[s.status] || "•"}</div>
+          <div>
+            <div class="step-title">${esc(s.label)}</div>
+            <div class="step-detail">${esc(s.detail)}</div>
+          </div>
+          <div class="step-ms">${s.ms} ms</div>
+        </div>
+      `).join("");
+
+      const issuesBox = document.getElementById("issuesBox");
+      if (res.issues && res.issues.length) {
+        issuesBox.style.display = "block";
+        issuesBox.className = `issues${res.status === "FAIL" ? " fail-box" : ""}`;
+        issuesBox.innerHTML = res.issues.map((i) => `<div>${esc(i)}</div>`).join("");
+      } else {
+        issuesBox.style.display = "none";
+      }
+
+      const d = res.data;
+      const gt = res.ground_truth;
+      const fmtVal = (val) => (val === null || val === undefined || val === "") ? '<span style="color:#94a3b8">null</span>' : esc(val);
+      const kv = [
+        { k: "company", label: "Company", v: d.company, full: true },
+        { k: "date", label: "Date", v: d.date },
+        { k: "total", label: "Total", v: d.total },
+        { k: "subtotal", label: "Subtotal", v: d.subtotal },
+        { k: "tax", label: "Tax", v: d.tax },
+        { k: "address", label: "Address", v: d.address, full: true },
+      ];
+      document.getElementById("kvGrid").innerHTML = kv.map((f) => `
+        <div class="kv${f.full ? " full" : ""}">
+          <div class="kv-label"><span>${f.label}</span></div>
+          <div class="kv-val">${fmtVal(f.v)}</div>
+          ${gt && gt[f.k] !== undefined ? `<div class="kv-truth">truth: ${esc(gt[f.k])}</div>` : ""}
+        </div>
+      `).join("");
+
+      const items = d.line_items || [];
+      document.getElementById("itemsBody").innerHTML = items.length
+        ? items.map((it) => `
+            <tr>
+              <td>${esc(it.description)}</td>
+              <td class="num">${esc(it.quantity)}</td>
+              <td class="num">${Number(it.price).toFixed(2)}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="3" style="color:#94a3b8">No line items extracted</td></tr>`;
+
+      latestJsonStr = JSON.stringify(d, null, 2);
+      document.getElementById("jsonOut").textContent = latestJsonStr;
+    }
+
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      if (!latestJsonStr) return;
+      await navigator.clipboard.writeText(latestJsonStr);
+      const btn = document.getElementById("copyJsonBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy JSON"; }, 1400);
+    });
+
+    // EVAL TAB
+    async function loadEval() {
+      const data = await fetch("/api/eval").then((r) => r.json());
+      if (!data.available) {
+        document.getElementById("evalEmpty").style.display = "block";
+        document.getElementById("evalContent").style.display = "none";
+        return;
+      }
+      evalData = data;
+      document.getElementById("evalCountBadge").textContent = `(n=${data.count})`;
+      document.getElementById("evalEmpty").style.display = "none";
+      document.getElementById("evalContent").style.display = "block";
+
+      const barColor = (pct) => pct >= 90 ? "#10b981" : (pct >= 75 ? "#f59e0b" : "#ef4444");
+      const order = ["total", "date", "company", "address"];
+      document.getElementById("metricsGrid").innerHTML = order.map((f) => {
+        const m = data.accuracy[f];
+        const col = barColor(m.pct);
+        return `
+          <div class="metric-card">
+            <div class="metric-label">${f}</div>
+            <div class="metric-pct" style="color:${col}">${m.pct}%</div>
+            <div class="metric-sub">${m.hits} / ${m.total} matched</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${m.pct}%;background:${col}"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const c = data.checks;
+      document.getElementById("checkSummaryPills").innerHTML = `
+        <span class="badge PASS">PASS: ${c.PASS || 0}</span>
+        <span class="badge WARN">WARN: ${c.WARN || 0}</span>
+        <span class="badge FAIL">FAIL: ${c.FAIL || 0}</span>
+      `;
+      renderEvalRows();
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        evalFilter = btn.dataset.filter;
+        renderEvalRows();
+      });
+    });
+
+    function renderEvalRows() {
+      if (!evalData) return;
+      const rows = evalData.results.filter((r) => {
+        if (evalFilter === "miss") return Object.values(r.matches).some((v) => !v);
+        if (evalFilter === "flagged") return r.check.status !== "PASS";
+        return true;
+      });
+      const tb = document.getElementById("evalTableBody");
+      if (!rows.length) {
+        tb.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:24px">No matching receipts.</td></tr>`;
+        return;
+      }
+      tb.innerHTML = rows.map((r) => {
+        const mark = (ok) => `<span class="badge ${ok ? "OK" : "MISS"}">${ok ? "OK" : "MISS"}</span>`;
+        const open = expandedFile === r.file;
+        return `
+          <tr class="clickable-row" data-file="${esc(r.file)}">
+            <td style="font-family:var(--mono);font-size:12px">${esc(r.file)}</td>
+            <td>${mark(r.matches.company)}</td>
+            <td>${mark(r.matches.date)}</td>
+            <td>${mark(r.matches.address)}</td>
+            <td>${mark(r.matches.total)}</td>
+            <td><span class="badge ${r.check.status}">${r.check.status}</span></td>
+          </tr>
+          ${open ? `
+            <tr class="detail-row">
+              <td colspan="6">
+                <div><strong>company</strong> pred: ${esc(r.predicted.company)} | truth: ${esc(r.truth.company)}</div>
+                <div><strong>date   </strong> pred: ${esc(r.predicted.date)} | truth: ${esc(r.truth.date)}</div>
+                <div><strong>address</strong> pred: ${esc(r.predicted.address)} | truth: ${esc(r.truth.address)}</div>
+                <div><strong>total  </strong> pred: ${esc(r.predicted.total)} | truth: ${esc(r.truth.total)}</div>
+                ${r.check.issues.length ? `<div style="margin-top:6px;color:#b45309">${r.check.issues.map(esc).join("<br/>")}</div>` : ""}
+              </td>
+            </tr>
+          ` : ""}
+        `;
+      }).join("");
+
+      tb.querySelectorAll(".clickable-row").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          expandedFile = expandedFile === tr.dataset.file ? null : tr.dataset.file;
+          renderEvalRows();
+        });
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Python virtual environment (like node_modules - never commit)
+.venv/
+
+# Secrets (never commit!)
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated local review output folders
+output/
